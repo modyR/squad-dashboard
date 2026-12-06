@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  title        String
+  description  String
+  slug         String
+  clientLogo   String?
+  order        Int      @default(0)
+  products     Product[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Color {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  hexCode      String
+  products     Product[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Product {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  title        String
+  categoryId   String   @db.ObjectId
+  category     Category @relation(fields: [categoryId], references: [id])
+  colorId      String   @db.ObjectId
+  color        Color    @relation(fields: [colorId], references: [id])
+  image        String
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+
+ 
+model Brand {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId 
+  img          String[] 
+}
+
+model About {
+  id                    String   @id @default(auto()) @map("_id") @db.ObjectId
+  mainImage             String
+  whatWeDoImage         String
+  whatWeDoTitle         String
+  whatWeDoDescription   String
+  aboutUsImage          String
+  aboutUsTitle          String
+  aboutUsDescription    String
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+ 
+model Hero {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  image        String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model OurClients {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  image        String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Seo {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  title        String
+  description  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model FeaturedProducts {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  title        String
+  image        String
+  description  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+ 
